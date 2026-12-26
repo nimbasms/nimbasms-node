@@ -5,9 +5,9 @@
   "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "devstart": "nodemon index.js",
-    "start": "npm index.js"
+    "start": "node index.js"
   },
   "keywords": [
     "NIMBASMS",

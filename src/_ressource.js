@@ -1,3 +1,5 @@
+const pathSegment = require('./_path');
+
 /**
  * Represents a base resource manager class responsible for handling common operations.
  */
@@ -222,7 +224,7 @@ class Ressource{
      */
     async retrieve(id) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${id}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(id)}`,
         });
     }
 
@@ -237,7 +239,7 @@ class Ressource{
      */
     async update(id, body) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${id}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(id)}`,
             method: "PATCH",
             data: body,
         });
@@ -253,7 +255,7 @@ class Ressource{
      */
     async delete(id) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${id}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(id)}`,
             method: "DELETE",
         });
     }

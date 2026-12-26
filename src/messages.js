@@ -1,4 +1,5 @@
 const Ressource = require("./_ressource");
+const pathSegment = require('./_path');
 
 /**
  * Represents a Message Manager responsible for handling message-related operations.
@@ -86,7 +87,7 @@ class MessageManager extends Ressource {
    */
   async get(messageId) {
     const data = this.request({
-      url: `${this.RESSOURCE_URL}/${messageId}`,
+      url: `${this.RESSOURCE_URL}/${pathSegment(messageId)}`,
     });
 
     return data;
