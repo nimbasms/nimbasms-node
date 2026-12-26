@@ -1,4 +1,5 @@
 const Ressource = require('./_ressource');
+const pathSegment = require('./_path');
 
 
 /**
@@ -100,7 +101,7 @@ class ExtensionManager extends Ressource {
      */
     async publish(extensionId, isPublished = true) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/publish`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/publish`,
             method: "POST",
             data: { is_published: isPublished },
         });
@@ -118,7 +119,7 @@ class ExtensionManager extends Ressource {
      * @memberof ExtensionManager
      */
     async listActions(extensionId, params) {
-        return this.listUrl(`${this.RESSOURCE_URL}/${extensionId}/actions`, params);
+        return this.listUrl(`${this.RESSOURCE_URL}/${pathSegment(extensionId)}/actions`, params);
     }
 
     /**
@@ -139,7 +140,7 @@ class ExtensionManager extends Ressource {
      */
     async createAction(extensionId, body) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/actions`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/actions`,
             method: "POST",
             data: body,
         });
@@ -156,7 +157,7 @@ class ExtensionManager extends Ressource {
      */
     async getAction(extensionId, actionId) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/actions/${actionId}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/actions/${pathSegment(actionId)}`,
         });
     }
 
@@ -172,7 +173,7 @@ class ExtensionManager extends Ressource {
      */
     async updateAction(extensionId, actionId, body) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/actions/${actionId}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/actions/${pathSegment(actionId)}`,
             method: "PATCH",
             data: body,
         });
@@ -189,7 +190,7 @@ class ExtensionManager extends Ressource {
      */
     async deleteAction(extensionId, actionId) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/actions/${actionId}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/actions/${pathSegment(actionId)}`,
             method: "DELETE",
         });
     }
@@ -206,7 +207,7 @@ class ExtensionManager extends Ressource {
      */
     async publishAction(extensionId, actionId, isPublished = true) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/actions/${actionId}/publish`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/actions/${pathSegment(actionId)}/publish`,
             method: "POST",
             data: { is_published: isPublished },
         });
@@ -227,7 +228,7 @@ class ExtensionManager extends Ressource {
      */
     async createPricingPlan(extensionId, body) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/pricing-plans`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/pricing-plans`,
             method: "POST",
             data: body,
         });
@@ -245,7 +246,7 @@ class ExtensionManager extends Ressource {
      */
     async updatePricingPlan(extensionId, pricingPlanId, body) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/pricing-plans/${pricingPlanId}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/pricing-plans/${pathSegment(pricingPlanId)}`,
             method: "PATCH",
             data: body,
         });
@@ -262,7 +263,7 @@ class ExtensionManager extends Ressource {
      */
     async deletePricingPlan(extensionId, pricingPlanId) {
         return this.request({
-            url: `${this.RESSOURCE_URL}/${extensionId}/pricing-plans/${pricingPlanId}`,
+            url: `${this.RESSOURCE_URL}/${pathSegment(extensionId)}/pricing-plans/${pathSegment(pricingPlanId)}`,
             method: "DELETE",
         });
     }

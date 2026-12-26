@@ -1,4 +1,5 @@
 const Ressource = require('./_ressource');
+const pathSegment = require('./_path');
 
 
 /**
@@ -85,7 +86,7 @@ class VerificationManager extends Ressource {
             const {verificationId, code} = params;
 
             return await this.request({
-                url: `${this.RESSOURCE_URL}/${params?.verificationId}`,
+                url: `${this.RESSOURCE_URL}/${pathSegment(params?.verificationId)}`,
                 method: "PATCH",
                 data: { code: params?.code },
             });
